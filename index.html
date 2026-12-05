@@ -1,0 +1,58 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101712">
+<title>Arcade — Play Free Games</title>
+<style id="arcade-css">
+:root{color-scheme:dark;--bg:#0c110e;--panel:#151e18;--panel2:#1b2820;--line:#2d4033;--text:#edf7ef;--muted:#a4b5a8;--green:#8be28e;--green2:#397d4a;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2b20 0,#0c110e 55%);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{background:#26392c;border:1px solid #45614b;color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer;transition:.15s}button:hover{background:#34533b;border-color:var(--green)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:#397d4a;border-color:#65b977}.top{position:sticky;top:0;z-index:5;background:#0d1510eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:22px;letter-spacing:-.8px}.brand span{color:var(--green)}.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.hero{padding:28px 0 24px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-1.7px}.hero p{color:var(--muted);margin:0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}.sectionhead h2{margin:0;font-size:21px}.muted{color:var(--muted)}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.game{background:linear-gradient(145deg,#1a281e,#121a15);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;min-height:156px;display:flex;flex-direction:column;gap:8px}.game .emoji{font-size:30px}.game strong{font-size:18px}.game small{color:var(--muted);font-size:13px}.game .tag{margin-top:auto;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1px}.game{animation:cardIn .45s both}.game:nth-child(2n){animation-delay:.05s}.game:nth-child(3n){animation-delay:.1s}.playarea{animation:panelIn .28s ease-out both}.tile{transition:transform .16s ease,background .16s ease,filter .16s ease;animation:tilePop .18s ease-out both}.tile:hover{filter:brightness(1.08)}.sq{transition:filter .12s,box-shadow .12s}.sq:hover{filter:brightness(1.12)}.sq.white-piece{color:#fff!important;text-shadow:0 1px 1px #222,0 0 3px #222!important;-webkit-text-stroke:1px #333}.sq.black-piece{color:#171717!important;text-shadow:0 1px 1px #fff,0 0 2px #fff!important;-webkit-text-stroke:1px #eee}.sq{animation:none}.playarea button:active{transform:scale(.96)}.mines-tile{min-width:0;padding:0;aspect-ratio:1;border-radius:4px;font-size:clamp(15px,3.8vw,25px);box-shadow:inset 1px 1px #ffffff55,inset -1px -1px #0003}.mines-tile.filled{background:#eee4d8}.mines-tile.flagged{background:#e8d7a9}.canvas{animation:panelIn .3s ease-out;image-rendering:pixelated;box-shadow:0 12px 35px #0006,inset 0 0 0 1px #ffffff12}@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes panelIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes tilePop{from{opacity:.35;transform:scale(.88)}to{opacity:1;transform:scale(1)}}@keyframes squareIn{from{opacity:.65}to{opacity:1}}.playhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}.playhead h1{margin:0;font-size:28px}.playarea{background:#121b15;border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,24px);min-height:400px}.center{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status{color:var(--green);font-weight:700;min-height:24px}.canvas{display:block;max-width:100%;background:#101510;border:1px solid #405343;border-radius:10px;touch-action:manipulation}.field{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted)}input[type=number],input[type=text],select{background:#0d1510;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;width:100px}a{color:var(--green)}.chesslayout{display:grid;grid-template-columns:minmax(280px,560px) minmax(200px,1fr);gap:20px;align-items:start}.board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,640px);aspect-ratio:1;border:5px solid #344438;border-radius:8px;overflow:hidden}.sq{border:0;border-radius:0;padding:0;aspect-ratio:1;display:grid;place-items:center;font-family:"Segoe UI Symbol",serif;font-size:clamp(28px,6.5vw,64px);line-height:1}.light{background:#e9d6b5;color:#fff;text-shadow:1px 2px 2px #222,-1px -1px 1px #222}.dark{background:#78936f;color:#fff;text-shadow:1px 2px 2px #222,-1px -1px 1px #222}.sq.selected{box-shadow:inset 0 0 0 5px #f2d34f}.sq.target{position:relative}.sq.target:after{content:"";width:25%;height:25%;border-radius:50%;background:#173b25aa;position:absolute}.sq.capture:after{width:85%;height:85%;background:transparent;border:5px solid #173b25aa}.sidepanel{background:#17231b;border:1px solid var(--line);border-radius:12px;padding:15px}.sidepanel h3{margin:0 0 10px}.movehistory{max-height:190px;overflow:auto;color:var(--muted);font-family:ui-monospace,monospace;font-size:13px}.tilegrid{display:grid;gap:3px;background:linear-gradient(135deg,#a18b72,#6e5d4d);padding:7px;border-radius:10px;box-shadow:0 10px 28px #0005,inset 0 0 0 1px #ffffff20}.tile{background:#cbb99f;color:#574b3e;border-radius:4px;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,4vw,28px);aspect-ratio:1}.tile.filled{background:#eee4d8}.tile.v4{background:#e8c68c}.tile.v8{background:#eaa66a;color:#fff}.tile.v16,.tile.v32,.tile.v64{background:#d97855;color:#fff}.tile.v128,.tile.v256,.tile.v512,.tile.v1024,.tile.v2048{background:#bca34d;color:#fff;font-size:clamp(12px,3vw,23px)}footer{margin-top:45px;color:#7e9283;text-align:center;font-size:12px}
+/* Extra arcade motion */
+button,.game,.sq,.tile{transform:translateZ(0)}
+button{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .18s,border-color .18s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0005,0 0 0 1px #8be28e22}
+button:active{transform:translateY(1px) scale(.97);box-shadow:0 2px 7px #0005}
+.game{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;transform-origin:center}
+.game:hover{transform:translateY(-7px) scale(1.018);border-color:#8be28e;box-shadow:0 16px 32px #0007,0 0 24px #8be28e18}
+.game .emoji{display:inline-block;animation:emojiBob 2.8s ease-in-out infinite;filter:drop-shadow(0 5px 5px #0005)}
+.game:nth-child(2n) .emoji{animation-delay:-.8s}.game:nth-child(3n) .emoji{animation-delay:-1.5s}
+.playarea{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 18px 55px #0003}
+.playarea:before{content:"";position:absolute;inset:-60%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,transparent,#8be28e0a,transparent,#8be28e08,transparent);animation:ambientSpin 24s linear infinite}
+.hero h1{animation:heroIn .7s cubic-bezier(.2,.8,.2,1) both}
+.hero p{animation:heroIn .7s .12s both}
+.status{animation:statusGlow 2.6s ease-in-out infinite}
+.tile{will-change:transform;transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .2s,box-shadow .2s}
+.tile:hover{transform:scale(1.045);z-index:1;box-shadow:0 5px 13px #0005}
+.tile.filled{animation:tileLand .24s cubic-bezier(.15,.85,.25,1.25) both}
+.mines-tile{transition:background .2s,transform .2s,filter .2s;transform-origin:center}
+.mines-tile.filled{animation:mineReveal .32s cubic-bezier(.15,.85,.25,1.25) both}
+.mines-tile.flagged{animation:flagDrop .24s cubic-bezier(.2,1.5,.4,1) both}
+.sq{transition:filter .16s,box-shadow .16s,background .16s}
+.sq.white-piece,.sq.black-piece{animation:pieceAppear .22s cubic-bezier(.2,.9,.25,1.3) both}
+.sq.selected{box-shadow:inset 0 0 0 5px #f2d34f}
+.board{box-shadow:0 12px 32px #0006;animation:boardEnter .4s ease-out both}
+#board.tilegrid{animation:boardEnter .35s ease-out both}
+.canvas{animation:canvasEnter .45s cubic-bezier(.2,.8,.2,1) both}
+.primary{box-shadow:0 4px 14px #397d4a55}
+.primary:hover{box-shadow:0 7px 22px #397d4a77}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:#ffffff55;transform:scale(0);animation:rippleOut .55s ease-out forwards}
+@keyframes emojiBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes ambientSpin{to{transform:rotate(360deg)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes statusGlow{0%,100%{text-shadow:0 0 0 #8be28e00}50%{text-shadow:0 0 13px #8be28e55}}
+@keyframes tileLand{0%{transform:scale(.72) rotate(-3deg);filter:brightness(1.6)}65%{transform:scale(1.08) rotate(1deg)}100%{transform:scale(1);filter:none}}
+@keyframes mineReveal{0%{transform:rotateY(85deg) scale(.85);filter:brightness(1.5)}100%{transform:rotateY(0) scale(1);filter:none}}
+@keyframes flagDrop{0%{transform:translateY(-10px) scale(.65)}75%{transform:translateY(2px) scale(1.12)}100%{transform:none}}
+@keyframes pieceAppear{from{opacity:0;transform:scale(.55) translateY(-7px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+@keyframes boardEnter{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes canvasEnter{from{opacity:0;transform:scale(.96);filter:saturate(.5)}to{opacity:1;transform:scale(1);filter:saturate(1)}}
+@keyframes rippleOut{to{transform:scale(3);opacity:0}}
+
+/* Chess: clear, static check indicators and one-shot move animation (no pulsing). */
+.sq.last-from{background-image:linear-gradient(#e8cf4b44,#e8cf4b44)}
+.sq.last-to{background-image:linear-gradient(#e8cf4b88,#e8cf4b88)}
+.sq.last-to{animation:chessMoveLand .24s ease-out both}
+.sq.in-check{background:#e9a13b!important;box-shadow:inset 0 0 0 5px #a94d13, inset 0 0 0 10px #ffd166!important;position:relative;z-index:1}
+.sq.in-check:before,.sq.in-mate:before{displ
